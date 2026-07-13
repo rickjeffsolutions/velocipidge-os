@@ -1,0 +1,108 @@
+# velocipidge-os .gitignore
+# last touched: sometime around 2am, don't ask
+# Mateo keeps committing loft_secrets.json AGAIN, hence the 47 lines below
+
+# -------------------------
+# build artifacts
+# -------------------------
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+target/
+*.class
+
+# firmware dumps — these are HUGE, do not commit
+# ask Priya if you need the Q2 scanner dumps, she has them on her NAS
+firmware/dumps/
+firmware/staging/
+*.fwdump
+*.fwbin
+*.fwbak
+scanner_flash_*.bin
+loft_fw_export_*
+
+# -------------------------
+# loft credentials / auth
+# -------------------------
+loft_secrets.json
+loft_secrets.*.json
+loft_credentials/
+*.loftkey
+*.pigeon_cert
+*.vcert
+pigeon_ca/
+relay_auth_tokens.yaml
+# 본인이 커밋하면 죽는다 Mateo
+auth_override_local.json
+.loft_env
+
+# -------------------------
+# local env / secrets
+# -------------------------
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.local.*
+config.local.yaml
+# TODO: move these to vault — blocked since March 14, CR-2291
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+*.asc
+
+# -------------------------
+# local dev / IDE junk
+# -------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.direnv/
+.envrc
+# почему это всегда появляется снова
+*.orig
+
+# -------------------------
+# logs & telemetry
+# -------------------------
+logs/
+*.log
+*.log.*
+telemetry_local/
+flight_logs/local/
+# DO NOT commit flight_logs/prod — that's on the bucket, not here
+pigeon_trace_*.jsonl
+
+# -------------------------
+# test artifacts
+# -------------------------
+coverage/
+.coverage
+htmlcov/
+*.lcov
+test_output/
+tmp_loft_sim/
+
+# -------------------------
+# dependency dirs
+# -------------------------
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+
+# relay config overrides — these are machine-specific, stop it
+relay_config.local.toml
+loft_topology_override.json
